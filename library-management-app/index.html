@@ -22,9 +22,15 @@
 
   <main class="main">
     <header class="topbar">
-      <button class="menu-toggle" id="menuToggle">☰</button>
-      <div><small>LIBRARY MANAGEMENT SYSTEM</small><h1 id="pageTitle">Dashboard</h1></div>
-      <div class="date" id="today"></div>
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <div><small>LIBRARY MANAGEMENT SYSTEM</small><h1 id="pageTitle">Dashboard</h1></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="theme-toggle" id="themeToggle" type="button" title="Ubah mode terang/gelap" aria-label="Ubah mode terang atau gelap">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <div class="date" id="today"></div>
+  </div>
+</header>
     </header>
 
     <section class="page active" id="dashboard">

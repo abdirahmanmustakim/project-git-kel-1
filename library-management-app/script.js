@@ -194,3 +194,26 @@ $("#borrowForm").addEventListener("submit",e=>{
   save();e.target.reset();$("#borrowDate").value=today();$("#dueDate").value=defaultDue.toISOString().slice(0,10);toast("Peminjaman berhasil dicatat.");
 });
 renderAll();
+
+// menambahkan logika untuk dark mode
+(() => {
+  const THEME_KEY = "libra-theme";
+  const toggle = $("#themeToggle");
+  const icon = $("#themeIcon");
+
+  function applyTheme(mode) {
+    const dark = mode === "dark";
+    document.body.classList.toggle("dark-mode", dark);
+    if (icon) icon.textContent = dark ? "☀️" : "🌙";
+  }
+
+  const saved = localStorage.getItem(THEME_KEY);
+  const systemDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (systemDark ? "dark" : "light"));
+
+  toggle?.addEventListener("click", () => {
+    const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
+    localStorage.setItem(THEME_KEY, next);
+    applyTheme(next);
+  });
+})();
