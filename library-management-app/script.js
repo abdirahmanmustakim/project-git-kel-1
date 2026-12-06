@@ -239,3 +239,12 @@ renderAll();
     applyTheme(next);
   });
 })();
+
+// menambahkan logika untuk pagination daftar buku
+$("#bookSearch").addEventListener("input",()=>renderBooks(1));
+["bookCategoryFilter","bookAvailability","bookSort"].forEach(s=>$("#"+s).addEventListener("change",()=>renderBooks(1)));
+$("#booksPagination")?.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-page-book]");
+  if(!btn||btn.disabled)return;
+  renderBooks(Number(btn.dataset.pageBook));
+});
