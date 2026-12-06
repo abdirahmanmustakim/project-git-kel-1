@@ -32,3 +32,15 @@ body.dark-mode .stat-icon.blue{background:#182b44;color:#6fb2ff}
 body.dark-mode .stat-icon.purple{background:#25213e;color:#b4a7ff}
 body.dark-mode .modal-backdrop{background:rgba(7,9,16,.72)}
 @media(max-width:700px){body.dark-mode .menu-toggle{background:#191d2c;color:var(--ink)}body.dark-mode .sidebar.open{box-shadow:10px 0 30px rgba(0,0,0,.55)}}
+
+/* css pagination */
+.pagination{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin-top:14px}
+.page-btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-width:34px;height:34px;padding:0 10px;font-size:12px;font-weight:700;display:inline-grid;place-items:center;transition:.15s}
+.page-btn:hover:not(:disabled){background:#f0edff;border-color:#9b8fea;color:var(--purple)}
+.page-btn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+.page-btn:disabled{opacity:.45;cursor:not-allowed}
+
+body.dark-mode .page-btn{background:#191d2c;border-color:#2c324a;color:var(--ink)}
+body.dark-mode .page-btn:hover:not(:disabled){background:#25213e;border-color:#8b7be8;color:#b4a7ff}
+body.dark-mode .page-btn.active{background:var(--purple);border-color:var(--purple);color:#fff}
+
