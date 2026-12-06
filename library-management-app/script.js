@@ -240,7 +240,7 @@ renderAll();
   });
 })();
 
-// Event listener pencarian, filter, dan pagination daftar buku (cukup ditaruh di sini sekali)
+// Event listener pagination untuk daftar buku
 $("#bookSearch").addEventListener("input",()=>renderBooks(1));
 ["bookCategoryFilter","bookAvailability","bookSort"].forEach(s=>$("#"+s).addEventListener("change",()=>renderBooks(1)));
 $("#booksPagination")?.addEventListener("click",e=>{
