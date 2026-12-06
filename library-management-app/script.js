@@ -45,7 +45,7 @@ function renderDashboard(){
 }
 
 // menambahkan logika pagination untuk daftar buku
-const BOOKS_PER_PAGE = 5;
+const BOOKS_PER_PAGE = 2;
 let bookPage = 1;
 
 function renderBooks(targetPage = bookPage){
@@ -217,7 +217,7 @@ $("#borrowForm").addEventListener("submit",e=>{
 });
 renderAll();
 
-// menambahkan logika untuk dark mode
+// Menambahkan logika untuk Dark Mode
 (() => {
   const THEME_KEY = "libra-theme";
   const toggle = $("#themeToggle");
@@ -240,7 +240,7 @@ renderAll();
   });
 })();
 
-// menambahkan logika untuk pagination daftar buku
+// Event listener pencarian, filter, dan pagination daftar buku (cukup ditaruh di sini sekali)
 $("#bookSearch").addEventListener("input",()=>renderBooks(1));
 ["bookCategoryFilter","bookAvailability","bookSort"].forEach(s=>$("#"+s).addEventListener("change",()=>renderBooks(1)));
 $("#booksPagination")?.addEventListener("click",e=>{
