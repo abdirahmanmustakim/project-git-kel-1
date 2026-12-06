@@ -43,14 +43,36 @@ function renderDashboard(){
   $("#recentRows").innerHTML=recent.length?recent.map(t=>`<tr><td>${safe(memberName(t.memberId))}</td><td>${safe(bookName(t.bookId))}</td><td>${fmt(t.borrowDate)}</td><td>${badge(t)}</td></tr>`).join(""):'<tr><td colspan="4">Belum ada transaksi.</td></tr>';
   $("#categorySummary").innerHTML=db.categories.map(c=>`<div class="summary-row"><span>${safe(c.name)}</span><b>${db.books.filter(b=>b.categoryId===c.id).length} buku</b></div>`).join("")||"Belum ada kategori.";
 }
-function renderBooks(){
+
+// menambahkan logika pagination untuk daftar buku
+const BOOKS_PER_PAGE = 5;
+let bookPage = 1;
+
+function renderBooks(targetPage = bookPage){
   const q=$("#bookSearch").value.toLowerCase(),cat=$("#bookCategoryFilter").value,availability=$("#bookAvailability").value,sort=$("#bookSort").value;
   let list=db.books.filter(b=>(`${b.title} ${b.author} ${b.isbn}`.toLowerCase().includes(q))&&(!cat||b.categoryId===cat));
   if(availability==="yes")list=list.filter(b=>available(b)>0);if(availability==="no")list=list.filter(b=>available(b)===0);
   if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));if(sort==="year")list.sort((a,b)=>b.year-a.year);
   if(sort==="new")list.sort((a,b)=>b.id.localeCompare(a.id));
-  $("#booksRows").innerHTML=list.map(b=>`<tr><td><b>${safe(b.title)}</b><br><small>${safe(b.author)} · ${safe(b.publisher)}</small></td><td>${safe(b.isbn)}</td><td>${safe(catName(b.categoryId))}</td><td>${safe(b.year)}</td><td><span class="pill ${available(b)>0?"green":"red"}">${available(b)} / ${b.stock}</span></td><td class="actions"><button class="action" data-action="edit-book" data-id="${b.id}">Edit</button><button class="action delete" data-action="delete-book" data-id="${b.id}">Hapus</button></td></tr>`).join("");
+
+  const totalPages=Math.max(1,Math.ceil(list.length/BOOKS_PER_PAGE));
+  bookPage=Math.min(Math.max(1,targetPage),totalPages);
+  const start=(bookPage-1)*BOOKS_PER_PAGE;
+  const pageItems=list.slice(start,start+BOOKS_PER_PAGE);
+
+  $("#booksRows").innerHTML=pageItems.map(b=>`<tr><td><b>${safe(b.title)}</b><br><small>${safe(b.author)} · ${safe(b.publisher)}</small></td><td>${safe(b.isbn)}</td><td>${safe(catName(b.categoryId))}</td><td>${safe(b.year)}</td><td><span class="pill ${available(b)>0?"green":"red"}">${available(b)} / ${b.stock}</span></td><td class="actions"><button class="action" data-action="edit-book" data-id="${b.id}">Edit</button><button class="action delete" data-action="delete-book" data-id="${b.id}">Hapus</button></td></tr>`).join("");
   $("#booksEmpty").classList.toggle("hidden",list.length>0);
+
+  const pager=$("#booksPagination");
+  if(!pager)return;
+  if(list.length<=BOOKS_PER_PAGE){pager.innerHTML="";return;}
+
+  let html=`<button type="button" class="page-btn" data-page-book="${bookPage-1}" ${bookPage===1?"disabled":""}>‹</button>`;
+  for(let p=1;p<=totalPages;p++){
+    html+=`<button type="button" class="page-btn ${p===bookPage?"active":""}" data-page-book="${p}">${p}</button>`;
+  }
+  html+=`<button type="button" class="page-btn" data-page-book="${bookPage+1}" ${bookPage===totalPages?"disabled":""}>›</button>`;
+  pager.innerHTML=html;
 }
 function renderCategories(){
   $("#categoryCards").innerHTML=db.categories.map(c=>`<article class="category-card"><h3>${safe(c.name)}</h3><p>${db.books.filter(b=>b.categoryId===c.id).length} judul buku</p><div class="category-actions"><span class="pill gray">Kategori</span><div><button class="action" data-action="edit-category" data-id="${c.id}">Edit</button><button class="action delete" data-action="delete-category" data-id="${c.id}">Hapus</button></div></div></article>`).join("")||'<article class="panel">Belum ada kategori.</article>';
