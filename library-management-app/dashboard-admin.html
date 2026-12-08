@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Administrator | Libra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #252940;
+        --muted: #85899d;
+        --line: #eceef4;
+        --bg: #f6f7fb;
+        --purple: #6957d8;
+        --shadow: 0 8px 28px #2529400b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          14px "DM Sans",
+          sans-serif;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      .layout {
+        min-height: 100vh;
+      }
+      .sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 245px;
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding: 27px 18px;
+        display: flex;
+        flex-direction: column;
+        z-index: 5;
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin: 0 8px 45px;
+        font: 800 22px "Plus Jakarta Sans";
+      }
+      .brand-mark {
+        background: #eeeaff;
+        color: var(--purple);
+        border-radius: 12px;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+      }
+      .brand small {
+        display: block;
+        font: 700 9px "DM Sans";
+        letter-spacing: 1.6px;
+        color: #a0a3b2;
+      }
+      .nav-label {
+        margin: 0 12px 12px;
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #a0a3b2;
+        font-weight: 700;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        border-radius: 9px;
+        color: #777c91;
+        font-weight: 600;
+        margin: 2px 0;
+      }
+      .nav-item.active,
+      .nav-item:hover {
+        background: #f0edff;
+        color: var(--purple);
+      }
+      .nav-icon {
+        width: 20px;
+        text-align: center;
+        font-size: 17px;
+      }
+      .profile {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding: 18px 4px 0;
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        font-weight: 700;
+      }
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e9e4ff;
+        color: var(--purple);
+        font-weight: 800;
+      }
+      .profile small {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 10px;
+        margin-top: 4px;
+      }
+      main {
+        margin-left: 245px;
+        padding: 0 36px 45px;
+        max-width: 1600px;
+      }
+      .topbar {
+        min-height: 105px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .topbar small {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+        color: #a0a3b2;
+        font-weight: 700;
+      }
+      .topbar h1 {
+        font: 700 23px "Plus Jakarta Sans";
+        margin: 5px 0;
+      }
+      .date {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .hero {
+        border-radius: 16px;
+        padding: 29px 34px;
+        background: linear-gradient(110deg, #6654d3, #8b7be8);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .hero small {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #ddd7ff;
+        font-weight: 700;
+      }
+      .hero h2 {
+        font: 700 22px "Plus Jakarta Sans";
+        margin: 9px 0;
+      }
+      .hero p {
+        margin: 0;
+        color: #e6e1ff;
+      }
+      .hero-mark {
+        font-size: 76px;
+        color: #ffffff35;
+        line-height: 1;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin: 21px 0;
+      }
+      .stat {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        padding: 19px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: var(--shadow);
+        min-width: 0;
+      }
+      .stat-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+      }
+      .purple {
+        background: #f0edff;
+        color: #6957d8;
+      }
+      .green {
+        background: #e5f7f0;
+        color: #16845f;
+      }
+      .orange {
+        background: #fff2df;
+        color: #c17b20;
+      }
+      .blue {
+        background: #eaf3ff;
+        color: #4388d6;
+      }
+      .stat small {
+        display: block;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .stat strong {
+        display: block;
+        font: 800 24px "Plus Jakarta Sans";
+        margin-top: 4px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+        gap: 17px;
+      }
+      .panel {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        min-width: 0;
+      }
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+      .panel h3 {
+        font: 700 15px "Plus Jakarta Sans";
+        margin: 0 0 5px;
+      }
+      .panel-head p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .text-link {
+        border: 0;
+        background: none;
+        color: var(--purple);
+        font-weight: 700;
+        font-size: 11px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        white-space: nowrap;
+      }
+      th {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--line);
+        font-size: 9px;
+        letter-spacing: 0.8px;
+        color: #a0a3b2;
+      }
+      td {
+        padding: 13px 10px;
+        border-bottom: 1px solid #f0f1f5;
+        font-size: 11px;
+        color: #62677c;
+      }
+      tbody tr:last-child td {
+        border: 0;
+      }
+      .pill {
+        display: inline-block;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .pill.green {
+        background: #e5f7f0;
+        color: #16845f;
+      }
+      .pill.orange {
+        background: #fff2df;
+        color: #b8751d;
+      }
+      .pill.red {
+        background: #ffe9e9;
+        color: #c64b4b;
+      }
+      .empty {
+        padding: 18px 10px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .category-list {
+        display: grid;
+        gap: 15px;
+      }
+      .category-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+        align-items: center;
+        font-size: 12px;
+      }
+      .category-row b {
+        font-size: 11px;
+        color: #555a70;
+      }
+      .bar {
+        height: 7px;
+        background: #f0eff8;
+        border-radius: 20px;
+        overflow: hidden;
+        grid-column: 1/-1;
+      }
+      .bar span {
+        display: block;
+        height: 100%;
+        border-radius: 20px;
+        background: linear-gradient(90deg, #6957d8, #a194f0);
+      }
+      .lower {
+        margin-top: 17px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 17px;
+      }
+      .shortcut-list {
+        display: grid;
+        gap: 9px;
+      }
+      .shortcut {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        transition: 0.18s;
+      }
+      .shortcut:hover {
+        border-color: #c9c1ff;
+        background: #faf9ff;
+      }
+      .shortcut-icon {
+        width: 36px;
+        height: 36px;
+        flex: 0 0 36px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+      .shortcut b,
+      .shortcut small {
+        display: block;
+      }
+      .shortcut b {
+        font-size: 12px;
+      }
+      .shortcut small {
+        font-size: 10px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .arrow {
+        margin-left: auto;
+        color: #9a94ba;
+        font-size: 18px;
+      }
+      .admin-profile {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 7px 0 17px;
+        border-bottom: 1px solid var(--line);
+      }
+      .admin-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #e9e4ff;
+        color: var(--purple);
+        font: 800 18px "Plus Jakarta Sans";
+      }
+      .admin-profile strong,
+      .admin-profile small {
+        display: block;
+      }
+      .admin-profile strong {
+        font-size: 12px;
+      }
+      .admin-profile small {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      .info-list {
+        display: grid;
+        gap: 13px;
+        padding-top: 16px;
+      }
+      .info-list div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 11px;
+      }
+      .info-list span {
+        color: var(--muted);
+      }
+      .info-list b {
+        text-align: right;
+      }
+      .active-text {
+        color: #16845f;
+      }
+      .note {
+        margin: 16px 0 0;
+        padding: 11px 12px;
+        background: #f8f7ff;
+        border-radius: 9px;
+        color: #77718f;
+        font-size: 10px;
+        line-height: 1.6;
+      }
+      .responsibilities {
+        margin-top: 17px;
+      }
+      .responsibility-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .responsibility {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+      }
+      .responsibility > span {
+        font: 800 13px "Plus Jakarta Sans";
+        color: var(--purple);
+        background: #f0edff;
+        border-radius: 8px;
+        padding: 7px 9px;
+      }
+      .responsibility b,
+      .responsibility small {
+        display: block;
+      }
+      .responsibility b {
+        font-size: 11px;
+      }
+      .responsibility small {
+        font-size: 10px;
+        color: var(--muted);
+        line-height: 1.5;
+        margin-top: 4px;
+      }
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: #fff;
+        border-radius: 9px;
+        padding: 9px 11px;
+        color: var(--ink);
+      }
+      @media (max-width: 1100px) {
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .lower {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 700px) {
+        .sidebar {
+          transform: translateX(-100%);
+          transition: transform 0.2s;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        main {
+          margin-left: 0;
+          padding: 0 17px 30px;
+        }
+        .topbar {
+          min-height: 86px;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .topbar-left {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .topbar h1 {
+          font-size: 20px;
+        }
+        .date {
+          font-size: 10px;
+          text-align: right;
+        }
+        .hero {
+          padding: 23px;
+        }
+        .hero h2 {
+          font-size: 18px;
+        }
+        .hero-mark {
+          font-size: 55px;
+        }
+        .stats {
+          gap: 10px;
+        }
+        .stat {
+          padding: 14px;
+          gap: 10px;
+        }
+        .stat-icon {
+          width: 36px;
+          height: 36px;
+          flex-basis: 36px;
+        }
+        .stat strong {
+          font-size: 20px;
+        }
+        .stat small {
+          font-size: 10px;
+        }
+        .panel {
+          padding: 15px;
+        }
+        .responsibility-list {
+          grid-template-columns: 1fr;
+        }
+        .brand {
+          margin-bottom: 32px;
+        }
+      }
+      @media (max-width: 390px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .date {
+          max-width: 110px;
+        }
+        .hero-mark {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-mark">▤</span>
+          <div>Libra<small>LIBRARY SYSTEM</small></div>
+        </div>
+        <p class="nav-label">MENU UTAMA</p>
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">▦</span>Dashboard Aplikasi</a
+        >
+        <a class="nav-item active" href="dashboard-admin.html"
+          ><span class="nav-icon">♙</span>Administrator</a
+        >
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">▤</span>Data Buku</a
+        >
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">▧</span>Kategori</a
+        >
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">♙</span>Anggota</a
+        >
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">⇄</span>Peminjaman</a
+        >
+        <a class="nav-item" href="index.html"
+          ><span class="nav-icon">◷</span>Riwayat Transaksi</a
+        >
+        <div class="profile">
+          <b class="avatar">A</b>
+          <div>Administrator<small>Petugas Perpustakaan</small></div>
+        </div>
+      </aside>
+      <main>
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+              ☰
+            </button>
+            <div>
+              <small>LIBRARY MANAGEMENT SYSTEM</small>
+              <h1>Dashboard Administrator</h1>
+            </div>
+          </div>
+          <div class="date" id="today"></div>
+        </header>
+        <section class="hero">
+          <div>
+            <small>PANEL PENGELOLAAN</small>
+            <h2>Selamat datang, Administrator</h2>
+            <p>
+              Pantau kondisi perpustakaan dan aktivitas pengelolaan dari satu
+              tempat.
+            </p>
+          </div>
+          <span class="hero-mark">♙</span>
+        </section>
+        <section class="stats" aria-label="Ringkasan perpustakaan">
+          <article class="stat">
+            <span class="stat-icon purple">▤</span>
+            <div>
+              <small>Total Judul Buku</small><strong id="totalTitles">0</strong>
+            </div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon blue">♙</span>
+            <div>
+              <small>Anggota Terdaftar</small
+              ><strong id="totalMembers">0</strong>
+            </div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon orange">⇄</span>
+            <div>
+              <small>Peminjaman Aktif</small><strong id="activeLoans">0</strong>
+            </div>
+          </article>
+          <article class="stat">
+            <span class="stat-icon green">▧</span>
+            <div>
+              <small>Kategori Buku</small
+              ><strong id="totalCategories">0</strong>
+            </div>
+          </article>
+        </section>
+        <section class="grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Transaksi Terbaru</h3>
+                <p>Lima aktivitas peminjaman terakhir</p>
+              </div>
+              <a class="text-link" href="index.html">Buka aplikasi →</a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ANGGOTA</th>
+                    <th>BUKU</th>
+                    <th>TANGGAL PINJAM</th>
+                    <th>STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="recentRows">
+                  <tr>
+                    <td colspan="4" class="empty">Belum ada transaksi.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Koleksi Kategori</h3>
+                <p>Jumlah judul buku per kategori</p>
+              </div>
+            </div>
+            <div class="category-list" id="categorySummary">
+              <p class="empty">Belum ada kategori.</p>
+            </div>
+          </article>
+        </section>
+        <section class="lower">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Menu Pengelolaan</h3>
+                <p>Pilih bagian aplikasi yang ingin dikelola.</p>
+              </div>
+            </div>
+            <div class="shortcut-list">
+              <a class="shortcut" href="index.html"
+                ><span class="shortcut-icon purple">▤</span
+                ><span
+                  ><b>Data Buku</b
+                  ><small>Tambah, ubah, dan hapus koleksi buku.</small></span
+                ><span class="arrow">→</span></a
+              >
+              <a class="shortcut" href="index.html"
+                ><span class="shortcut-icon green">▧</span
+                ><span
+                  ><b>Kategori</b
+                  ><small>Atur kategori koleksi perpustakaan.</small></span
+                ><span class="arrow">→</span></a
+              >
+              <a class="shortcut" href="index.html"
+                ><span class="shortcut-icon blue">♙</span
+                ><span
+                  ><b>Anggota</b
+                  ><small>Kelola data anggota perpustakaan.</small></span
+                ><span class="arrow">→</span></a
+              >
+              <a class="shortcut" href="index.html"
+                ><span class="shortcut-icon orange">⇄</span
+                ><span
+                  ><b>Peminjaman & Riwayat</b
+                  ><small>Catat peminjaman dan pengembalian.</small></span
+                ><span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Informasi Administrator</h3>
+                <p>Informasi peran pada aplikasi Libra.</p>
+              </div>
+            </div>
+            <div class="admin-profile">
+              <div class="admin-avatar">A</div>
+              <div>
+                <strong>Administrator</strong
+                ><small>Petugas Perpustakaan</small>
+              </div>
+            </div>
+            <div class="info-list">
+              <div><span>Nama akun</span><b>Administrator</b></div>
+              <div><span>Peran</span><b>Pengelola Perpustakaan</b></div>
+              <div>
+                <span>Status tampilan</span><b class="active-text">Aktif</b>
+              </div>
+              <div>
+                <span>Penyimpanan data</span><b>Browser (localStorage)</b>
+              </div>
+            </div>
+            <p class="note">
+              Informasi akun mengikuti identitas contoh pada proyek. Halaman ini
+              membaca data perpustakaan dari penyimpanan browser dan tidak
+              membuat akun administrator baru.
+            </p>
+          </article>
+        </section>
+        <article class="panel responsibilities">
+          <div class="panel-head">
+            <div>
+              <h3>Tanggung Jawab Administrator</h3>
+              <p>Hal utama yang dapat dilakukan melalui aplikasi.</p>
+            </div>
+          </div>
+          <div class="responsibility-list">
+            <div class="responsibility">
+              <span>01</span>
+              <div>
+                <b>Mengelola koleksi</b
+                ><small
+                  >Memastikan data buku dan kategori tercatat dengan
+                  benar.</small
+                >
+              </div>
+            </div>
+            <div class="responsibility">
+              <span>02</span>
+              <div>
+                <b>Mengelola anggota</b
+                ><small>Memperbarui informasi anggota yang terdaftar.</small>
+              </div>
+            </div>
+            <div class="responsibility">
+              <span>03</span>
+              <div>
+                <b>Memantau transaksi</b
+                ><small
+                  >Mencatat peminjaman, pengembalian, dan riwayat
+                  transaksi.</small
+                >
+              </div>
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+    <script>
+      const KEY = "libra-library-data";
+      const $ = (selector) => document.querySelector(selector);
+      const safe = (value) =>
+        String(value ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const formatDate = (value) =>
+        value
+          ? new Date(value + "T00:00:00").toLocaleDateString("id-ID", {
+              day: "2-digit",
+              month: "short",
+              year: "numeric",
+            })
+          : "-";
+      const data = (() => {
+        try {
+          return (
+            JSON.parse(localStorage.getItem(KEY) || "null") || {
+              books: [],
+              members: [],
+              categories: [],
+              transactions: [],
+            }
+          );
+        } catch (error) {
+          console.warn("Data Libra tidak dapat dibaca:", error);
+          return { books: [], members: [], categories: [], transactions: [] };
+        }
+      })();
+      const books = Array.isArray(data.books) ? data.books : [];
+      const members = Array.isArray(data.members) ? data.members : [];
+      const categories = Array.isArray(data.categories) ? data.categories : [];
+      const transactions = Array.isArray(data.transactions)
+        ? data.transactions
+        : [];
+      const active = transactions.filter((item) => item.status === "borrowed");
+      const memberName = (id) =>
+        members.find((item) => item.id === id)?.name ||
+        "Anggota tidak ditemukan";
+      const bookName = (id) =>
+        books.find((item) => item.id === id)?.title || "Buku tidak ditemukan";
+      const isLate = (item) =>
+        item.status === "borrowed" &&
+        item.dueDate < new Date().toISOString().slice(0, 10);
+      const statusBadge = (item) =>
+        item.status === "returned"
+          ? '<span class="pill green">Dikembalikan</span>'
+          : isLate(item)
+            ? '<span class="pill red">Terlambat</span>'
+            : '<span class="pill orange">Dipinjam</span>';
+      $("#today").textContent = new Date().toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+      });
+      $("#totalTitles").textContent = books.length;
+      $("#totalMembers").textContent = members.length;
+      $("#activeLoans").textContent = active.length;
+      $("#totalCategories").textContent = categories.length;
+      const recent = [...transactions]
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+        .slice(0, 5);
+      $("#recentRows").innerHTML = recent.length
+        ? recent
+            .map(
+              (item) =>
+                `<tr><td>${safe(memberName(item.memberId))}</td><td>${safe(bookName(item.bookId))}</td><td>${formatDate(item.borrowDate)}</td><td>${statusBadge(item)}</td></tr>`,
+            )
+            .join("")
+        : '<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>';
+      const maxCount = Math.max(
+        1,
+        ...categories.map(
+          (category) =>
+            books.filter((book) => book.categoryId === category.id).length,
+        ),
+      );
+      $("#categorySummary").innerHTML = categories.length
+        ? categories
+            .map((category) => {
+              const count = books.filter(
+                (book) => book.categoryId === category.id,
+              ).length;
+              return `<div class="category-row"><span>${safe(category.name)}</span><b>${count} judul</b><div class="bar"><span style="width:${Math.round((count / maxCount) * 100)}%"></span></div></div>`;
+            })
+            .join("")
+        : '<p class="empty">Belum ada kategori.</p>';
+      $("#menuToggle").addEventListener("click", () =>
+        $("#sidebar").classList.toggle("open"),
+      );
+    </script>
+  </body>
+</html>
