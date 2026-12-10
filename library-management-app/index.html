@@ -188,6 +188,44 @@
             </ul>
           </article>
         </section>
+  <main class="main">
+    <header class="topbar">
+  <button class="menu-toggle" id="menuToggle">☰</button>
+  <div><small>LIBRARY MANAGEMENT SYSTEM</small><h1 id="pageTitle">Dashboard</h1></div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <button class="theme-toggle" id="themeToggle" type="button" title="Ubah mode terang/gelap" aria-label="Ubah mode terang atau gelap">
+      <span id="themeIcon">🌙</span>
+    </button>
+    <div class="date" id="today"></div>
+  </div>
+</header>
+    
+
+    <section class="page active" id="dashboard">
+      <div class="hero"><div><small>RINGKASAN PERPUSTAKAAN</small><h2>Selamat datang kembali 👋</h2><p>Pantau koleksi buku dan aktivitas perpustakaan.</p></div><span>▤</span></div>
+      <button id="downloadReport" style="margin-top: 12px; background: #ffffff; color: #6957d8; border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 11px;">
+        ⤓ Unduh laporan
+      </button>
+      <div class="stats">
+        <article><span class="stat-icon purple">▤</span><div><small>Total Eksemplar Buku</small><strong id="statBooks">0</strong></div></article>
+        <article><span class="stat-icon green">✓</span><div><small>Buku Tersedia</small><strong id="statAvailable">0</strong></div></article>
+        <article><span class="stat-icon orange">⇄</span><div><small>Sedang Dipinjam</small><strong id="statBorrowed">0</strong></div></article>
+        <article><span class="stat-icon blue">♙</span><div><small>Total Anggota</small><strong id="statMembers">0</strong></div></article>
+      </div>
+      <div class="grid-two">
+        <article class="panel"><div class="panel-head"><div><h3>Transaksi Terbaru</h3><p>Aktivitas peminjaman terakhir</p></div><button class="link-btn" data-go="history">Lihat semua →</button></div>
+          <div class="table-wrap"><table><thead><tr><th>ANGGOTA</th><th>BUKU</th><th>TANGGAL PINJAM</th><th>STATUS</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+        </article>
+        <article class="panel"><div class="panel-head"><div><h3>Koleksi Kategori</h3><p>Jumlah judul per kategori</p></div></div><div id="categorySummary" class="summary-list"></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="books">
+      <div class="section-head"><div><h2>Koleksi Buku</h2><p>Kelola seluruh koleksi buku perpustakaan.</p></div><button class="primary" id="addBook">＋ Tambah Buku</button></div>
+      <div class="toolbar"><input id="bookSearch" placeholder="Cari judul, penulis, ISBN..." type="search"><select id="bookCategoryFilter"><option value="">Semua kategori</option></select><select id="bookAvailability"><option value="">Semua stok</option><option value="yes">Tersedia</option><option value="no">Stok habis</option></select><select id="bookSort"><option value="new">Terbaru</option><option value="az">Judul A-Z</option><option value="year">Tahun terbaru</option></select></div>
+      <article class="panel"><div class="table-wrap"><table><thead><tr><th>BUKU</th><th>KODE / ISBN</th><th>KATEGORI</th><th>TAHUN</th><th>STOK TERSEDIA</th><th>AKSI</th></tr></thead><tbody id="booksRows"></tbody></table></div><p class="empty hidden" id="booksEmpty">Tidak ada buku yang cocok.</p></article>
+      <div class="pagination" id="booksPagination"></div>
+    </section>
 
         <section class="page" id="books">
           <div class="section-head">
